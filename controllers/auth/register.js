@@ -1,7 +1,7 @@
 
 const User = require('../../models/userSchema');
 const { hashPassword } = require('../../services/bcrypt');
-const { sendWelcomeEmail } = require('../../utils/sendEmail');
+// const { sendWelcomeEmail } = require('../../utils/sendEmail');
 
 const register = async (req, res) => {
   try {
@@ -34,9 +34,9 @@ const register = async (req, res) => {
     await newUser.save();
 
     // Send welcome email
-    sendWelcomeEmail(email, username).catch(err => {
-      console.error('Welcome email error:', err);
-    });
+      // sendWelcomeEmail(email, username).catch(err => {
+      //   console.error('Welcome email error:', err);
+      // });
 
     return res.status(201).json({
       message: 'User registered successfully'
