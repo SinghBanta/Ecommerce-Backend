@@ -1,22 +1,36 @@
 
 // Load environment variables first
-require('dotenv').config();
+require("dotenv").config();
 
-const express = require('express');
-const cors = require('cors');
-require('./config/db');
+const path = require("path");
+const express = require("express");
+const cors = require("cors");
 
-const authRoutes = require('./routes/authRoutes');
+require("./config/db");
+
+const authRoutes = require("./routes/authRoutes");
+const productRoutes = require("./routes/productRoutes");
+const uploadRoutes = require("./routes/uploadRoutes");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors());
 app.use(express.json());
 
-// Routes
+// Serve uploaded images
+app.use(
+    "/uploads",
+    express.static(path.join(__dirname, "uploads"))
+);
+
+// Upload API
+app.use("/upload", uploadRoutes);
+
+// Application routes
 app.use(authRoutes);
+app.use(productRoutes);
 
 // Start server
 app.listen(PORT, () => {
