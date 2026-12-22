@@ -12,6 +12,7 @@ const authRoutes = require("./routes/authRoutes");
 const productRoutes = require("./routes/productRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
 
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -30,7 +31,9 @@ app.use("/upload", uploadRoutes);
 
 // Application routes
 app.use(authRoutes);
-app.use(productRoutes);
+// Product routes - mount only once
+app.use("/products", productRoutes);
+
 
 // Start server
 app.listen(PORT, () => {
