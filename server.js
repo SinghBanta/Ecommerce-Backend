@@ -11,7 +11,7 @@ require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const productRoutes = require("./routes/productRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
-
+const userRoutes = require("./routes/userRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -33,6 +33,8 @@ app.use("/upload", uploadRoutes);
 app.use(authRoutes);
 // Product routes - mount only once
 app.use("/products", productRoutes);
+
+app.use('/', userRoutes);
 
 
 // Start server

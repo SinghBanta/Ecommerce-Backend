@@ -41,6 +41,7 @@ const login = async (req, res) => {
       token,
       user: {
         id: existingUser._id,
+        username: existingUser.username,
         email: existingUser.email
       }
     });
